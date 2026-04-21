@@ -18,15 +18,15 @@ public class Main {
         try {
             BufferedWriter writer = new BufferedWriter(new FileWriter(log, true));
 
-            writer.write(formatDate + " Launch");
+            writer.write(formatDate + " Launch\n");
             while (!input.equalsIgnoreCase("X")) {
                 System.out.print("Enter a search term ( X to exit): ");
                 input = scanner.nextLine();
-                writer.write(formatDate + " " + input + "\n");
-
-
+                if (!input.equalsIgnoreCase("X")) {
+                    writer.write(formatDate + " search: " + input + "\n");
+                }
             }
-            writer.write(formatDate + " exit");
+            writer.write( formatDate + " exit\n");
             writer.close();
             scanner.close();
         } catch(Exception a){
